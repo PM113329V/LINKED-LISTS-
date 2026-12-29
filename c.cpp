@@ -1,24 +1,23 @@
-#include <iostream>
+# include <iostream>
 using namespace std;
 
-class Node
-{
-public:
-    int data;
-    Node *next;
+class Node{
 
+    public:
+    int data;
+    Node* next;
     Node(int val)
     {
         data = val;
     }
 };
 
-class List
-{
-    Node *head;
-    Node *tail;
+class List{
 
-public:
+    Node* head;
+    Node* tail;
+
+    public:
     List()
     {
         head = NULL;
@@ -31,7 +30,8 @@ public:
 
         if (head == NULL)
         {
-            head = newNode;
+            head = tail = newNode;
+
         }
         else
         {
@@ -44,10 +44,7 @@ public:
 int main()
 {
     List ll;
-
-    ll.push_front(3);
-    ll.push_front(2);
     ll.push_front(1);
 
-    // 1->2->3->null
+    return 0;
 }

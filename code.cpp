@@ -179,19 +179,155 @@ class List{
         }
         cout<<"NULL";
     }
+
+    void reverse()
+    {
+       Node* pre = NULL;
+       Node* curr = head;
+       Node* next;
+
+       while(curr != NULL)
+       {
+          next = curr->next;
+          curr->next = pre;
+          pre = curr;
+          curr = next;
+       }
+        
+       
+       head = pre;
+
+
+    }
+    
+    int getSize()
+    {
+        int size = 0;
+        Node* temp = head;
+        while (temp != NULL)
+        {
+            size++;
+            temp = temp->next;
+        }
+         
+        return size;
+    }
+    void RemoveNthLast(int n)
+    {
+        
+        int size = getSize();
+        int pos = size - n;
+        int count = 0;
+        Node* temp = head;
+
+        while(count != pos -1)
+        {
+            count++;
+            temp = temp->next;
+        }
+
+        Node* c = temp->next->next;
+         temp->next = c;
+    }
+    bool isCycle(Node* head)
+    {
+        Node* slow = head;
+        Node* fast = head;
+
+        while(fast != NULL && fast->next != NULL)
+        {
+             slow = slow->next;
+             fast = fast->next->next;
+             if(slow == fast)
+             {
+                cout<<"cycle exist"<<endl;
+                return true;
+             }
+        }
+        cout<<"cycle not exist "<<endl;
+        return false;
+    }
+
+    void removeCycle(Node* head)
+    {
+        Node *i = head->next;
+        Node* j ;
+        while(i != NULL)
+        {
+            j = head;
+            while(j != i)
+            {
+                if(i->next == j)
+                {
+                    i->next = NULL;
+                    break;
+                }
+                j = j->next;
+            }
+            i = i->next;
+        }
+    }
+
+    void removeCycle2(Node* head)
+    {
+        //cycle detect 
+        Node*slow = head;
+        Node*fast = head;
+         bool isCycle = false;
+        while(fast != NULL && fast->next != NULL)
+        {
+            slow = slow->next;
+            fast = fast->next->next;
+            if(slow == fast)
+            {
+                cout<<"cycle exists"<<endl;
+                isCycle = true;
+                break;
+            }
+        }
+         //cycle removal
+         if(!isCycle)
+         {
+            cout<<"cycle not exist";
+            return;
+         }
+        slow = head;
+        if(slow == fast)  // whole looop found in LL
+        {
+            while(fast->next != slow)
+            {
+                fast = fast->next;
+            }
+            fast->next = NULL;
+        }
+        else
+        {
+            Node* preFast;
+              while(slow != fast)
+              {
+                    slow = slow->next;
+                    preFast = fast;
+                    fast = fast->next;
+              }
+              preFast->next = NULL;
+        }
+    }
 };
 int main()
 {
     List ll;
-
+    ll.push_front(5);
+    ll.push_front(4);
     ll.push_front(3);
     ll.push_front(2); 
     ll.push_front(1);
-    
+    ll.tail->next = ll.head;
+    ll.isCycle(ll.head);
+    ll.removeCycle2(ll.head);
+    ll.isCycle(ll.head);
     ll.print();
     cout<<endl;
+    
    
-     cout<<ll.searchRec(3);
-
-
+    return 0;
 }
