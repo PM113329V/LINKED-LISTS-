@@ -1,1 +1,1 @@
-t = t->next;
+  ll.print();
